@@ -1,0 +1,71 @@
+PULSEFRAME  /  BINOMO OTC ANALYSIS
+Private computer edition  •  Hinglish guide
+
+1. Sabse pehle ZIP ko Extract All karein.
+
+2. Bina install kiye
+   Pulseframe.html ko Chrome ya Edge mein kholein.
+   Practice mode mein simulated prices dikhte hain. Koi key nahi chahiye.
+   Asset name par click karke practice asset badlein.
+   1m, 2m, 3m ya 5m chunein. Play button se replay aage badhta hai.
+
+3. Apna candle data
+   Practice mode menu se Import candles chunein.
+   Practice-Sample.csv se pehle test kar sakte hain. Yeh simulated data hai.
+   Apne CSV mein time,open,high,low,close isi order mein rakhein.
+   Time candle ka start hai. Unix seconds, milliseconds ya ISO time zone ke saath chalega.
+   50 se 10,000 lagataar closed one-minute candles chahiye. Limit 2 MB hai.
+   History mein next close se comparison aur CSV export milta hai.
+
+4. OTCFeed data connection
+   Windows par Node.js 22.13 ya naya version install karein agar pehle se na ho.
+   Official download    https://nodejs.org/
+   Start-Windows.bat par double-click karein. Terminal window khuli rehne dein.
+   Browser na khule to terminal mein dikhaya gaya 127.0.0.1 wala URL kholein.
+   macOS ya Linux par extracted folder mein terminal kholkar yeh command chalayein.
+
+       node local/server.mjs --open
+
+   Is portable app ke liye npm install ki zaroorat nahi hai.
+   Connect feed mein sirf apni OTCFeed data key use karein.
+   Binance secret, Binomo password ya session token kabhi na daalein.
+   Markets mein provider ki list se pair chunein. Live label aur candle time check karein.
+   Key ka access pehli candle request par check hota hai.
+   Provider details    https://otcfeed.com/binomo-api
+
+   Local app sirf isi computer ke loopback address par chalta hai.
+   Key local process ki memory mein rehti hai. Provider ko request ke saath jaati hai.
+   Feed settings se disconnect karein ya Ctrl+C dabakar local process band karein.
+   Public hosting ya port forwarding ke liye local server ka use na karein.
+
+5. Signals samjhein
+   Default rule mein 8 mein se kam se kam 6 votes ek taraf hone chahiye.
+   Baaki cases mein WAIT aa sakta hai. Settings se threshold 6, 7 ya 8 kar sakte hain.
+   Har timeframe ke liye 50 poori candles chahiye. 2m UTC ke even minutes par align hota hai.
+   In-app alerts ke liye tab active rakhein. Nayi direction closed candle par check hoti hai.
+   Feed delayed ho, data missing ho ya market band ho to signal pause ho sakta hai.
+   Masla door hone par Refresh dabayein. Provider ki quota limits apply hoti hain.
+
+6. Zaroori baat
+   OTCFeed ek independent provider hai. Direct official Binomo feed verify nahi hui hai.
+   Saare pairs aur exact price match ki guarantee nahi hai. Provider ki availability zaroori hai.
+   History comparison hypothetical hai. Profit ki guarantee nahi hai. App order place nahi karta.
+   Live provider key ke saath end-to-end connection test nahi hua hai.
+
+7. Developer files
+   source/   Full hosted source, UI, indicator engine, API route, locked dependencies and tests.
+   local/    Portable loopback server, read-only data adapter and extra tests.
+   THIRD-PARTY-NOTICES.txt    Bundled frontend licences.
+   Node 22.13+ se ZIP ke extracted root mein test chalayein.
+
+       node --test source/engine.test.mjs local/check.test.mjs
+
+   Source edit karne ke baad portable HTML rebuild karne ke liye source folder mein chalayein.
+
+       npm ci
+       node build-portable.mjs
+
+   Rebuild, Pulseframe.html aur third-party notices ko replace karta hai.
+   Private deployment ID ki jagah placeholder rakha hai. Pehle se hosted app par koi change nahi hai.
+   Git history, node_modules, session files, logs, build caches aur secrets ZIP mein nahi hain.
+
